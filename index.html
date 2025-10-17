@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurix — Music Mood Analyzer</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1 class="logo">🎧 Aurix</h1>
+      <p class="tagline">Discover the mood behind your music</p>
+    </header>
+
+    <!-- Landing Section -->
+    <section id="landing" class="landing">
+      <input 
+        type="text" 
+        id="song-input" 
+        placeholder="Enter Spotify song link or title..." 
+        list="song-suggestions" 
+      />
+      <datalist id="song-suggestions">
+        <option value="Blinding Lights — The Weeknd"></option>
+        <option value="Shape of You — Ed Sheeran"></option>
+        <option value="Someone Like You — Adele"></option>
+        <option value="Levitating — Dua Lipa"></option>
+      </datalist>
+
+      <button id="analyze-btn" class="primary">Analyze Mood</button>
+
+      <!-- Analyzer Animation Section -->
+      <div id="analyzer-shell" class="hidden">
+        <canvas id="wave-canvas" width="500" height="120"></canvas>
+        <p>Analyzing the vibes...</p>
+      </div>
+    </section>
+
+    <!-- Result Section -->
+    <section id="result" class="result hidden">
+      <div class="result-card">
+        <div class="result-left">
+          <div class="cover" id="cover-art">🎵</div>
+          <div class="meta">
+            <h3 id="result-title">Song Title</h3>
+            <div id="result-artist" class="muted">Artist</div>
+            <div class="mood-badge" id="mood-badge">Mood</div>
+          </div>
+        </div>
+
+        <div class="result-right">
+          <div class="mood-stats" id="mood-stats">
+            <!-- populated by JS -->
+          </div>
+          <div class="lyrics-preview" id="lyrics-preview">
+            <h4>Lyrics snippet</h4>
+            <p id="lyrics-text" class="muted">—</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="new-search" class="secondary">Analyze another</button>
+        <button id="more-details" class="primary ghost">Get detailed report</button>
+      </div>
+    </section>
+
+    <!-- Info Section -->
+    <section id="how" class="info">
+      <h2>How Aurix works</h2>
+      <ol>
+        <li>We extract audio features (energy, tempo, valence, danceability) using Spotipy on the server.</li>
+        <li>We fetch lyrics with Genius and run sentiment/emotion analysis on them.</li>
+        <li>Our combined model predicts an overall mood and shows visual insights.</li>
+      </ol>
+    </section>
+
+    <footer class="footer">
+      <div>Built with ❤️ — Aurix Prototype</div>
+      <div class="muted">Tip: Connect your backend endpoints to replace the demo simulation in <code>app.js</code>.</div>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
